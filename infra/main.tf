@@ -1,15 +1,21 @@
-module "episode" {
-  source = "github.com/unfettered-one/Infra//core?ref=main"
+locals {
+  lambda_zip_path = var.lambda_zip_path != "" ? var.lambda_zip_path : "${var.service_name}-package.zip"
+}
 
-  service_name = "episode"
+module "episode" {
+  source = "github.com/unfettered-one/Infra//core?ref=v1.2.0"
+
+  service_name = var.service_name
   stage        = var.stage
   region       = var.region
 
-  use_container = true
-  use_zip       = false
+  use_container = var.use_container
+  use_zip       = var.use_zip
   use_ecr       = false
 
   lambda_image_uri = var.lambda_image_uri
+  lambda_zip_path  = local.lambda_zip_path
+  lambda_runtime   = var.lambda_runtime
   lambda_handler   = "episode.main.mangum_handler"
 
   lambda_execution_policy_arn = aws_iam_policy.lambda_dynamodb_policy.arn
@@ -25,8 +31,10 @@ module "episode" {
     DYNAMODB_TABLE_NAME      = "${var.service_name}-${var.stage}-story-sessions"
   }
 
-  create_http_api     = false
-  enable_dynamodb     = true
-  dynamodb_table_name = "${var.service_name}-${var.stage}-story-sessions"
-  sort_key            = true
+  create_http_api = false
+  dynamodb_tables = {
+    "${var.service_name}-${var.stage}-story-sessions" = {
+      sort_key = true
+    }
+  }
 }

@@ -29,3 +29,27 @@ variable "lambda_image_uri" {
   default     = ""
 }
 
+variable "use_zip" {
+  description = "Deploy Lambda using ZIP file"
+  type        = bool
+  default     = true
+}
+
+variable "use_container" {
+  description = "Deploy Lambda using Docker image"
+  type        = bool
+  default     = false
+}
+
+variable "lambda_zip_path" {
+  description = "Path to ZIP file, required when use_zip is true. Empty derives <service_name>-package.zip in main.tf."
+  type        = string
+  default     = ""
+}
+
+variable "lambda_runtime" {
+  description = "Lambda runtime when deploying ZIP"
+  type        = string
+  default     = "python3.11"
+}
+
