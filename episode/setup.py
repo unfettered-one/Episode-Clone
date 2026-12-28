@@ -12,7 +12,6 @@ setup(
         "langchain==0.3.27",
         "langchain-community==0.3.27",
         "google-genai==1.30.0",
-        "langchain-google-genai",
         "tiktoken==0.5.2",
         "PyJWT==2.10.1",
         "mangum==0.19.0",
