@@ -43,7 +43,7 @@ If inside a venv, `$VIRTUAL_ENV` will show the path to your `.venv` directory, a
 1. Create and activate the virtual environment (see above)
 2. Install dependencies:
    ```bash
-   pip install -e ./episode
+   pip install -e "./episode[dev]"
    ```
 3. Run the application:
    ```bash
