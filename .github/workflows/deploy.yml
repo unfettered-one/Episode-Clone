@@ -3,8 +3,7 @@ name: "Deploy episode game"
 on:
   push:
     branches:
-      - "**"
-      # - "main"
+      - "main"
 
 jobs:
   deploy:
