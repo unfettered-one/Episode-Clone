@@ -32,5 +32,5 @@
     8000
   ],
   "remoteUser": "vscode",
-  "postCreateCommand": "pip install -e ./episode"
+  "postCreateCommand": "pip install -e \"./episode[dev]\""
 }
